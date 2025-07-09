@@ -83,16 +83,6 @@ export default function AdminEvents() {
     image: null as File | null,
   });
 
-  useEffect(() => {
-    const token = localStorage.getItem("adminToken");
-    if (!token) {
-      router.push("/admin/login");
-      return;
-    }
-
-    fetchEvents(); // 👈 fetch data based on activeTab
-  }, [router, activeTab]); // 👈 watch activeTab too
-
   // useEffect(() => {
   //   const token = localStorage.getItem("adminToken");
   //   if (!token) {
@@ -123,6 +113,14 @@ export default function AdminEvents() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const token = localStorage.getItem("adminToken");
+    if (!token) {
+      router.push("/admin/login");
+      return;
+    }
+  }, [router, activeTab]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

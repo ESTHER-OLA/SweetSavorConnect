@@ -72,8 +72,13 @@ export default function AdminOfficers() {
     try {
       const response = await fetch(`${GET_ALL_OFFICERS}`);
       if (response.ok) {
-        const data = await response.json();
-        setOfficers(data);
+        const rawData = await response.json();
+        const validatedOfficers = (rawData as Officer[]).filter(
+          (officer): officer is Officer => typeof officer._id === "string"
+        );
+        setOfficers(validatedOfficers);
+        // const data = await response.json();
+        // setOfficers(data);
       }
     } catch (error) {
       console.error("Error fetching officers:", error);
@@ -221,7 +226,9 @@ export default function AdminOfficers() {
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <Label className="mb-2" htmlFor="name">Name</Label>
+                <Label className="mb-2" htmlFor="name">
+                  Name
+                </Label>
                 <Input
                   id="name"
                   value={formData.name}
@@ -232,7 +239,9 @@ export default function AdminOfficers() {
                 />
               </div>
               <div>
-                <Label className="mb-2" htmlFor="position">Position</Label>
+                <Label className="mb-2" htmlFor="position">
+                  Position
+                </Label>
                 <Input
                   id="position"
                   value={formData.position}
@@ -243,7 +252,9 @@ export default function AdminOfficers() {
                 />
               </div>
               <div>
-                <Label className="mb-2" htmlFor="type">Type</Label>
+                <Label className="mb-2" htmlFor="type">
+                  Type
+                </Label>
                 <Select
                   value={formData.type}
                   onValueChange={(value: "bot" | "principal") =>
@@ -260,7 +271,9 @@ export default function AdminOfficers() {
                 </Select>
               </div>
               <div>
-                <Label className="mb-2" htmlFor="bio">Bio</Label>
+                <Label className="mb-2" htmlFor="bio">
+                  Bio
+                </Label>
                 <Textarea
                   id="bio"
                   value={formData.bio}
@@ -271,7 +284,9 @@ export default function AdminOfficers() {
                 />
               </div>
               <div>
-                <Label className="mb-2" htmlFor="image">Image</Label>
+                <Label className="mb-2" htmlFor="image">
+                  Image
+                </Label>
                 <Input
                   id="image"
                   type="file"

@@ -60,6 +60,7 @@ export default function EventRegistrations() {
     }
     fetchRegistrations();
     fetchEvent();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.id, router]);
 
   const fetchRegistrations = async () => {
@@ -98,7 +99,7 @@ export default function EventRegistrations() {
     setLoading(true);
     try {
       const token = localStorage.getItem("adminToken");
-      const response = await fetch(`${EXPORT_REGS_ENDPOINT}? ${params.id}`, {
+      const response = await fetch(`${EXPORT_REGS_ENDPOINT}/${params.id}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
