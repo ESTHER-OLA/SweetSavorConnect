@@ -79,7 +79,7 @@ export default function QuoteOfTheDay() {
               </div>
 
               <blockquote className="text-xl md:text-2xl italic text-gray-700 mb-6 leading-relaxed">
-                "{displayQuote.text}"
+                &quot;{displayQuote.text}&quot;
               </blockquote>
 
               <p className="text-lg ssc-orange font-semibold mb-6">

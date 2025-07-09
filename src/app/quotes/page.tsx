@@ -91,7 +91,7 @@ export default function QuotesPage() {
                 </div>
 
                 <blockquote className="text-2xl md:text-3xl italic text-gray-700 mb-8 leading-relaxed">
-                  "{displayTodaysQuote.text}"
+                  &quot;{displayTodaysQuote.text}&quot;
                 </blockquote>
 
                 <div className="flex items-center justify-center mb-6">
@@ -142,7 +142,8 @@ export default function QuotesPage() {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {quotes.map((quote, index) => (
+                {/* {quotes.map((quote, index) => ( */}
+                {quotes.map((quote) => (
                   <Card key={quote._id} className="hover:shadow-lg transition-shadow border-2 border-ssc-purple/10">
                     <CardContent className="p-6">
                       <div className="flex items-center mb-4">
@@ -152,7 +153,7 @@ export default function QuotesPage() {
                         <div className="text-sm text-gray-500">{new Date(quote.date).toLocaleDateString()}</div>
                       </div>
 
-                      <blockquote className="text-gray-700 italic mb-4 leading-relaxed">"{quote.text}"</blockquote>
+                      <blockquote className="text-gray-700 italic mb-4 leading-relaxed">&quot;{quote.text}&quot;</blockquote>
 
                       <p className="text-ssc-orange font-semibold">- {quote.author}</p>
                     </CardContent>

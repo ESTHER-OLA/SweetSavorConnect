@@ -21,13 +21,11 @@ import {
   Plus,
   Edit,
   Trash2,
-  ArrowLeft,
   Quote,
   Calendar,
   ImageIcon,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 interface QuoteData {
   _id: string;
@@ -330,7 +328,7 @@ export default function AdminQuotes() {
                         <div className="bg-gradient-to-br from-ssc-orange to-ssc-purple p-6 rounded-lg text-white mb-4">
                           <Quote className="h-8 w-8 mb-3 opacity-80" />
                           <blockquote className="text-sm italic leading-relaxed">
-                            "{quote.text}"
+                            &quot;{quote.text}&quot;
                           </blockquote>
                         </div>
                       )}
@@ -355,7 +353,7 @@ export default function AdminQuotes() {
                     {/* Quote Text (always show for reference) */}
                     <div className="bg-gray-50 p-3 rounded-lg mb-4">
                       <p className="text-sm text-gray-700 italic line-clamp-3">
-                        "{quote.text}"
+                        &quot;{quote.text}&quot;
                       </p>
                     </div>
 

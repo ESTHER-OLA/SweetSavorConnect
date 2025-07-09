@@ -28,7 +28,6 @@ import {
   Plus,
   Edit,
   Trash2,
-  ArrowLeft,
   Calendar,
   Users,
   MapPin,
@@ -37,7 +36,6 @@ import {
   X,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 interface PastEvent {
   _id: string;

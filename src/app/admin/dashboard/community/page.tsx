@@ -22,7 +22,6 @@ import {
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import {
-  ArrowLeft,
   Search,
   Users,
   Eye,
@@ -31,7 +30,6 @@ import {
   Trash2,
   Filter,
 } from "lucide-react";
-import Link from "next/link";
 
 interface CommunityMember {
   _id: string;

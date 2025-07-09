@@ -194,7 +194,7 @@ export default function Cardinals() {
             </h3>
             <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
               Join us in any of our cardinal events and be part of a movement
-              that's transforming lives and building communities.
+              that&apos;s transforming lives and building communities.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/events">

@@ -141,7 +141,7 @@ export default function About() {
                 <div className="space-y-4 mt-8">
                   <div className="bg-gradient-to-br from-ssc-purple/80 to-ssc-orange/80 p-6 rounded-2xl text-white">
                     <div className="text-2xl font-bold mb-2">Leadership Training</div>
-                    <div className="text-sm opacity-90">Building tomorrow's leaders</div>
+                    <div className="text-sm opacity-90">Building tomorrow&apos;s leaders</div>
                   </div>
                   <div className="bg-gradient-to-br from-ssc-orange/80 to-ssc-purple/80 p-6 rounded-2xl text-white">
                     <div className="text-2xl font-bold mb-2">Mentorship</div>

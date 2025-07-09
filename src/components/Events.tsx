@@ -119,7 +119,7 @@ export default function Events() {
               Join Our <span className="ssc-orange">Transformative</span> Events
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Don't miss out on these life-changing opportunities to grow, connect, and make a lasting impact in your
+              Don&apos;t miss out on these life-changing opportunities to grow, connect, and make a lasting impact in your
               community.
             </p>
           </div>
@@ -145,7 +145,8 @@ export default function Events() {
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                {displayEvents.map((event, index) => {
+                {/* {displayEvents.map((event, index) => { */}
+                     {displayEvents.map((event) => {
                   const availability = getAvailabilityStatus(event.currentAttendees, event.maxAttendees)
                   const categoryColor = getCategoryColor(event.category)
 
@@ -272,9 +273,9 @@ export default function Events() {
               {/* Bottom CTA */}
               <div className="text-center">
                 <div className="bg-gradient-to-r from-ssc-orange/10 to-ssc-purple/10 rounded-3xl p-8 md:p-12 border-2 border-ssc-orange/20">
-                  <h3 className="text-3xl font-bold ssc-purple mb-4">Don't Miss Out!</h3>
+                  <h3 className="text-3xl font-bold ssc-purple mb-4">Don&apos;t Miss Out!</h3>
                   <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-                    These events fill up quickly. Secure your spot today and be part of a community that's making a
+                    These events fill up quickly. Secure your spot today and be part of a community that&apos;s making a
                     difference.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">

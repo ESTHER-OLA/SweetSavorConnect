@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Users, Target, Heart, Star } from "lucide-react";
 
 export default function Hero() {

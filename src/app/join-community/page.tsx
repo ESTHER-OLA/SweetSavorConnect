@@ -3,7 +3,7 @@
 import type React from "react";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+// import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -61,7 +61,7 @@ export default function JoinCommunityPage() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [whatsappLink, setWhatsappLink] = useState("");
-  const router = useRouter();
+  // const router = useRouter();
 
   const interestOptions = [
     "Leadership Development",

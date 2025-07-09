@@ -15,8 +15,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { ArrowLeft, Users, Mail, Download, Send } from "lucide-react";
-import Link from "next/link";
+import {Users, Mail, Download, Send } from "lucide-react";
 
 interface Registration {
   _id: string;
