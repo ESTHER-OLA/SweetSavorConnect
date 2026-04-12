@@ -15,7 +15,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import {Users, Mail, Download, Send } from "lucide-react";
+import { Users, Mail, Download, Send } from "lucide-react";
 
 interface Registration {
   _id: string;
@@ -60,13 +60,13 @@ export default function EventRegistrations() {
     }
     fetchRegistrations();
     fetchEvent();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.id, router]);
 
   const fetchRegistrations = async () => {
     try {
       const token = localStorage.getItem("adminToken");
-      const response = await fetch(`${EVENTS_REGSD_ENDPOINT}${params.id}`, {
+      const response = await fetch(`${EVENTS_REGSD_ENDPOINT}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -145,7 +145,7 @@ export default function EventRegistrations() {
       if (response.ok) {
         const data = await response.json();
         toast.success(
-          `Bulk email prepared for ${data.emailData.totalRecipients} recipients`
+          `Bulk email prepared for ${data.emailData.totalRecipients} recipients`,
         );
         setIsEmailDialogOpen(false);
         setEmailData({ subject: "", message: "" });
@@ -321,7 +321,7 @@ export default function EventRegistrations() {
                         <div className="text-sm">
                           <span className="font-medium">Registered:</span>{" "}
                           {new Date(
-                            registration.registrationDate
+                            registration.registrationDate,
                           ).toLocaleDateString()}
                         </div>
                       </div>

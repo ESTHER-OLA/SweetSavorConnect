@@ -36,6 +36,7 @@ import {
   X,
 } from "lucide-react";
 import Image from "next/image";
+import DeleteConfirmModal from "@/components/deleteConfirmation";
 
 interface PastEvent {
   _id: string;
@@ -44,14 +45,22 @@ interface PastEvent {
   date: string;
   location: string;
   images: string[];
-  videos: Array<{
+  coverImage: string; // ✅ FIXED (not array)
+  videos: {
     title: string;
     url: string;
     description: string;
-  }>;
+  }[];
   activities: string[];
   impact: string;
-  attendees: number;
+  attendees: {
+    name: string;
+    email: string;
+    phone: string;
+    organization: string;
+    _id?: string;
+  }[];
+  attendeeCount: number;
   highlights: string[];
   category: string;
 }
@@ -67,6 +76,8 @@ export default function AdminPastEvents() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingEvent, setEditingEvent] = useState<PastEvent | null>(null);
   const router = useRouter();
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const [formData, setFormData] = useState({
     title: "",
@@ -79,6 +90,7 @@ export default function AdminPastEvents() {
     activities: "",
     highlights: "",
     images: [] as File[],
+    coverImage: null as File | null, // ✅ ADD THIS
     videos: [{ title: "", url: "", description: "" }],
   });
 
@@ -118,7 +130,8 @@ export default function AdminPastEvents() {
     formDataToSend.append("location", formData.location);
     formDataToSend.append("category", formData.category);
     formDataToSend.append("impact", formData.impact);
-    formDataToSend.append("attendees", formData.attendees);
+    const attendeeCount = Number(formData.attendees) || 0;
+    formDataToSend.append("attendees", attendeeCount.toString());
     formDataToSend.append("activities", formData.activities);
     formDataToSend.append("highlights", formData.highlights);
 
@@ -130,6 +143,10 @@ export default function AdminPastEvents() {
     formData.images.forEach((image) => {
       formDataToSend.append("images", image);
     });
+
+    if (formData.coverImage) {
+      formDataToSend.append("coverImage", formData.coverImage);
+    }
 
     if (editingEvent) {
       formDataToSend.append("keepExistingImages", "true");
@@ -150,7 +167,7 @@ export default function AdminPastEvents() {
 
       if (response.ok) {
         toast.success(
-          `Past event ${editingEvent ? "updated" : "created"} successfully`
+          `Past event ${editingEvent ? "updated" : "created"} successfully`,
         );
         setIsDialogOpen(false);
         resetForm();
@@ -165,13 +182,14 @@ export default function AdminPastEvents() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this past event?")) return;
+  const handleDelete = async () => {
+    if (!deleteId) return;
 
     const token = localStorage.getItem("adminToken");
+    setIsDeleting(true);
 
     try {
-      const response = await fetch(`${DELETE_PASTEVENTS}/${id}`, {
+      const response = await fetch(`${DELETE_PASTEVENTS}/${deleteId}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -187,6 +205,9 @@ export default function AdminPastEvents() {
     } catch (error) {
       console.error(error);
       toast.error("Network error. Please try again.");
+    } finally {
+      setIsDeleting(false);
+      setDeleteId(null);
     }
   };
 
@@ -202,6 +223,7 @@ export default function AdminPastEvents() {
       activities: "",
       highlights: "",
       images: [],
+      coverImage: null, // ✅ FIX HERE
       videos: [{ title: "", url: "", description: "" }],
     });
     setEditingEvent(null);
@@ -215,15 +237,17 @@ export default function AdminPastEvents() {
       location: event.location,
       category: event.category,
       impact: event.impact,
-      attendees: event.attendees.toString(),
+      attendees: event.attendees.length.toString(),
       activities: event.activities.join(", "),
       highlights: event.highlights.join(", "),
       images: [],
+      coverImage: null, // ✅ reset (user can replace)
       videos:
         event.videos.length > 0
           ? event.videos
           : [{ title: "", url: "", description: "" }],
     });
+
     setEditingEvent(event);
     setIsDialogOpen(true);
   };
@@ -421,6 +445,23 @@ export default function AdminPastEvents() {
               </div>
 
               <div>
+                <Label htmlFor="images">Event Cover Image</Label>
+                <Input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      coverImage: e.target.files?.[0] || null,
+                    })
+                  }
+                />
+                <p className="text-sm text-gray-500 mt-1">
+                  Select event cover image for the event
+                </p>
+              </div>
+
+              <div>
                 <div className="flex justify-between items-center mb-4">
                   <Label>Event Videos</Label>
                   <Button
@@ -516,29 +557,29 @@ export default function AdminPastEvents() {
                   key={event._id}
                   className="hover:shadow-lg transition-shadow"
                 >
-                  {event.images && event.images.length > 0 && (
-                    <div className="relative h-64 w-full">
-                      <Image
-                        src={`${GET_PASTEVENTS}${event.images[0]}`}
-                        alt={event.title}
-                        fill
-                        className="object-cover rounded-t-lg"
-                      />
-                      {event.images.length > 1 && (
-                        <div className="absolute top-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-sm">
-                          <ImageIcon className="h-3 w-3 inline mr-1" />+
-                          {event.images.length - 1} more
-                        </div>
-                      )}
-                      {event.videos.length > 0 && (
-                        <div className="absolute top-2 left-2 bg-red-600 text-white px-2 py-1 rounded text-sm">
-                          <Video className="h-3 w-3 inline mr-1" />
-                          {event.videos.length} video
-                          {event.videos.length > 1 ? "s" : ""}
-                        </div>
-                      )}
-                    </div>
-                  )}
+                  <div className="relative h-64 w-full">
+                    <Image
+                      src={event.images?.[0] || event.coverImage} // ✅ fallback logic
+                      alt={event.title}
+                      fill
+                      className="object-cover rounded-t-lg"
+                    />
+
+                    {event.images?.length > 1 && (
+                      <div className="absolute top-2 right-2 bg-black/70 text-white px-2 py-1 rounded text-sm">
+                        <ImageIcon className="h-3 w-3 inline mr-1" />+
+                        {event.images.length - 1} more
+                      </div>
+                    )}
+
+                    {event.videos.length > 0 && (
+                      <div className="absolute top-2 left-2 bg-red-600 text-white px-2 py-1 rounded text-sm">
+                        <Video className="h-3 w-3 inline mr-1" />
+                        {event.videos.length} video
+                        {event.videos.length > 1 ? "s" : ""}
+                      </div>
+                    )}
+                  </div>
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start mb-4">
                       <div>
@@ -566,7 +607,7 @@ export default function AdminPastEvents() {
                       </div>
                       <div className="flex items-center text-sm text-gray-500">
                         <Users className="h-4 w-4 mr-2" />
-                        {event.attendees} attendees
+                        {event.attendeeCount} attendees
                       </div>
                     </div>
 
@@ -598,7 +639,7 @@ export default function AdminPastEvents() {
                       <Button
                         size="sm"
                         variant="destructive"
-                        onClick={() => handleDelete(event._id)}
+                        onClick={() => setDeleteId(event._id)}
                         className="flex-1"
                       >
                         <Trash2 className="h-4 w-4 mr-1" />
@@ -629,6 +670,14 @@ export default function AdminPastEvents() {
           )}
         </div>
       </main>
+      <DeleteConfirmModal
+        open={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        onConfirm={handleDelete}
+        loading={isDeleting}
+        title="Delete Past Events"
+        description="Are you sure you want to delete this Past Events? This action cannot be undone."
+      />
     </div>
   );
 }

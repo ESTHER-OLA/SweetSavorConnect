@@ -4,9 +4,16 @@ import {
   CreditCard,
   Settings,
   AlertTriangle,
+  LayoutDashboard,
 } from "lucide-react";
 
 export const sidebarItems = [
+  {
+    name: "Dashboard",
+    href: "/admin/dashboard",
+    icon: LayoutDashboard,
+  },
+
   {
     name: "Manage Officers",
     href: "/admin/dashboard/officers",

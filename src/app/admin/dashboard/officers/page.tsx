@@ -27,6 +27,7 @@ import { toast } from "sonner";
 import { Plus, Edit, Trash2 } from "lucide-react";
 import Image from "next/image";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import DeleteConfirmModal from "@/components/deleteConfirmation";
 
 interface Officer {
   _id: string;
@@ -50,6 +51,8 @@ export default function AdminOfficers() {
   const [editingOfficer, setEditingOfficer] = useState<Officer | null>(null);
   const [activeTab, setActiveTab] = useState<"bot" | "principal">("bot");
   const router = useRouter();
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -74,7 +77,7 @@ export default function AdminOfficers() {
       if (response.ok) {
         const rawData = await response.json();
         const validatedOfficers = (rawData as Officer[]).filter(
-          (officer): officer is Officer => typeof officer._id === "string"
+          (officer): officer is Officer => typeof officer._id === "string",
         );
         setOfficers(validatedOfficers);
         // const data = await response.json();
@@ -117,7 +120,7 @@ export default function AdminOfficers() {
 
       if (response.ok) {
         toast.success(
-          `Officer ${editingOfficer ? "updated" : "created"} successfully`
+          `Officer ${editingOfficer ? "updated" : "created"} successfully`,
         );
         setIsDialogOpen(false);
         resetForm();
@@ -132,13 +135,14 @@ export default function AdminOfficers() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this officer?")) return;
+  const handleDelete = async () => {
+    if (!deleteId) return;
 
     const token = localStorage.getItem("adminToken");
+    setIsDeleting(true);
 
     try {
-      const response = await fetch(`${DELETE_OFFICER_ENDPOINT}/${id}`, {
+      const response = await fetch(`${DELETE_OFFICER_ENDPOINT}/${deleteId}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -154,6 +158,9 @@ export default function AdminOfficers() {
     } catch (error) {
       console.error(error);
       toast.error("Network error. Please try again.");
+    } finally {
+      setIsDeleting(false);
+      setDeleteId(null);
     }
   };
 
@@ -181,7 +188,7 @@ export default function AdminOfficers() {
   };
 
   const filteredOfficers = officers.filter(
-    (officer) => officer.type === activeTab
+    (officer) => officer.type === activeTab,
   );
 
   return (
@@ -329,7 +336,7 @@ export default function AdminOfficers() {
                     <div className="mb-4">
                       {officer.image ? (
                         <Image
-                          src={`${GET_ALL_OFFICERS}${officer.image}`}
+                          src={officer.image}
                           alt={officer.name}
                           width={96}
                           height={96}
@@ -368,7 +375,7 @@ export default function AdminOfficers() {
                       <Button
                         size="sm"
                         variant="destructive"
-                        onClick={() => handleDelete(officer._id)}
+                        onClick={() => setDeleteId(officer._id)}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -400,6 +407,15 @@ export default function AdminOfficers() {
           )}
         </div>
       </main>
+
+      <DeleteConfirmModal
+        open={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        onConfirm={handleDelete}
+        loading={isDeleting}
+        title="Delete Officer"
+        description="Are you sure you want to delete this officer? This action cannot be undone."
+      />
     </div>
   );
 }

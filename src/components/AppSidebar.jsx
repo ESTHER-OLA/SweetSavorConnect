@@ -30,7 +30,7 @@ export function AppSidebar() {
     window.location.href = "/admin/login";
   };
   return (
-    <Sidebar className="relative h-full">
+    <Sidebar className="h-screen">
       <SidebarContent className="bg-slate-900 h-full">
         <SidebarGroup>
           <SidebarGroupLabel className="flex items-center space-x-2 mt-3">
@@ -56,7 +56,7 @@ export function AppSidebar() {
                 const isChildActive =
                   item.children &&
                   item.children.some((child) =>
-                    pathname.startsWith(child.href)
+                    pathname.startsWith(child.href),
                   );
 
                 const isActive = pathname === item.href || isChildActive;
@@ -130,7 +130,7 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-        <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-slate-800">
+        <div className="border-t mt-25 border-slate-800 flex flex-col items-center justify-center gap-10">
           <div>
             <button
               onClick={handleLogout}
@@ -140,17 +140,17 @@ export function AppSidebar() {
               <span>Logout</span>
             </button>
           </div>
-          <div className="flex flex-col justify-left mt-4 space-x-3 px-3 py-2">
-            <div className="text-xs text-slate-500 mb-2">POWERED BY</div>
-            <div className="flex flex-row items-center">
+
+          <div className="flex items-center flex-col">
+            <h3 className="text-xs text-slate-500 mb-3">POWERED BY</h3>
+            <div className="">
               <Image
-                src="/logo-icon-nav.png"
+                src="/logo-light.png"
                 alt="ssc-ngo"
-                width={50}
-                height={50}
-                className="h-auto"
+                width={150}
+                height={150}
+                className=""
               />
-              <span className="text-white">Techeo</span>
             </div>
           </div>
         </div>

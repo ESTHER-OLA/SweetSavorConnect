@@ -45,14 +45,19 @@ interface PastEvent {
   }>;
   activities: string[];
   impact: string;
-  attendees: number;
+  attendees: {
+    name: string;
+    email: string;
+    phone: string;
+    organization: string;
+    _id?: string;
+  }[];
   highlights: string[];
   category: string;
 }
 
 const GET_PASTEVENTS = process.env.NEXT_PUBLIC_GET_PASTEVENTS_ENDPOINT;
 const UPCOMING_EVENTS = process.env.NEXT_PUBLIC_UPCOMMING_EVENTS_ENDPOINT;
-
 
 export default function EventsPage() {
   const [upcomingEvents, setUpcomingEvents] = useState<Event[]>([]);
@@ -79,7 +84,7 @@ export default function EventsPage() {
 
   const fetchPastEvents = async () => {
     try {
-      const response = await fetch(`${GET_PASTEVENTS }`);
+      const response = await fetch(`${GET_PASTEVENTS}`);
       if (response.ok) {
         const data = await response.json();
         setPastEvents(data);
@@ -226,7 +231,7 @@ export default function EventsPage() {
                           {event.image ? (
                             <div className="relative h-48 w-full">
                               <Image
-                                src={`${GET_PASTEVENTS }${event.image}`}
+                                src={`${GET_PASTEVENTS}${event.image}`}
                                 alt={event.title}
                                 fill
                                 className="object-cover rounded-t-lg"
@@ -267,7 +272,7 @@ export default function EventsPage() {
                                     weekday: "long",
                                     month: "long",
                                     day: "numeric",
-                                  }
+                                  },
                                 )}
                               </div>
                               <div className="flex items-center text-sm text-gray-500">
@@ -291,8 +296,8 @@ export default function EventsPage() {
                                 {!event.registrationOpen
                                   ? "Registration Closed"
                                   : isEventFull
-                                  ? "Event Full"
-                                  : "Register Now"}
+                                    ? "Event Full"
+                                    : "Register Now"}
                                 {event.registrationOpen && !isEventFull && (
                                   <ArrowRight className="ml-2 h-4 w-4" />
                                 )}
@@ -389,7 +394,7 @@ export default function EventsPage() {
                                     year: "numeric",
                                     month: "long",
                                     day: "numeric",
-                                  }
+                                  },
                                 )}
                               </div>
                             </div>
@@ -410,7 +415,7 @@ export default function EventsPage() {
                                     year: "numeric",
                                     month: "long",
                                     day: "numeric",
-                                  }
+                                  },
                                 )}
                               </div>
                             </div>
@@ -423,7 +428,7 @@ export default function EventsPage() {
                             </div>
                             <div className="flex items-center text-sm text-gray-500">
                               <Users className="h-4 w-4 mr-2 ssc-purple" />
-                              {event.attendees} attendees
+                              {event.attendees.length} attendees
                             </div>
                           </div>
 
@@ -443,7 +448,7 @@ export default function EventsPage() {
                                   .slice(0, 2)
                                   .map((video, index) => {
                                     const videoId = getYouTubeVideoId(
-                                      video.url
+                                      video.url,
                                     );
                                     return (
                                       <div

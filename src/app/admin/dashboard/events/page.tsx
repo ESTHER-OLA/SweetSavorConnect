@@ -39,6 +39,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import DeleteConfirmModal from "@/components/deleteConfirmation";
 
 interface Event {
   _id: string;
@@ -70,6 +71,8 @@ export default function AdminEvents() {
   const [editingEvent, setEditingEvent] = useState<Event | null>(null);
   const [activeTab, setActiveTab] = useState<"upcoming" | "all">("upcoming");
   const router = useRouter();
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const [formData, setFormData] = useState({
     title: "",
@@ -152,7 +155,7 @@ export default function AdminEvents() {
 
       if (response.ok) {
         toast.success(
-          `Event ${editingEvent ? "updated" : "created"} successfully`
+          `Event ${editingEvent ? "updated" : "created"} successfully`,
         );
         setIsDialogOpen(false);
         resetForm();
@@ -172,18 +175,14 @@ export default function AdminEvents() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (
-      !confirm(
-        "Are you sure you want to delete this event? This will also delete all registrations."
-      )
-    )
-      return;
+  const handleDelete = async () => {
+    if (!deleteId) return;
 
     const token = localStorage.getItem("adminToken");
+    setIsDeleting(true);
 
     try {
-      const response = await fetch(`${DELETE_EVENTS_ENDPOINT}/${id}`, {
+      const response = await fetch(`${DELETE_EVENTS_ENDPOINT}/${deleteId}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -203,6 +202,8 @@ export default function AdminEvents() {
         toast.error("Network error. Please try again.");
       }
     } finally {
+      setIsDeleting(false);
+      setDeleteId(null);
       setLoading(false);
     }
   };
@@ -430,7 +431,7 @@ export default function AdminEvents() {
                   <Select
                     value={formData.status}
                     onValueChange={(
-                      value: "upcoming" | "ongoing" | "completed"
+                      value: "upcoming" | "ongoing" | "completed",
                     ) => setFormData({ ...formData, status: value })}
                   >
                     <SelectTrigger>
@@ -570,7 +571,7 @@ export default function AdminEvents() {
                         <Button
                           size="sm"
                           variant="destructive"
-                          onClick={() => handleDelete(event._id)}
+                          onClick={() => setDeleteId(event._id)}
                           className="flex-1"
                         >
                           <Trash2 className="h-4 w-4 mr-1" />
@@ -629,6 +630,14 @@ export default function AdminEvents() {
           )}
         </div>
       </main>
+      <DeleteConfirmModal
+        open={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        onConfirm={handleDelete}
+        loading={isDeleting}
+        title="Delete Event"
+        description="Are you sure you want to delete this Event? This action cannot be undone."
+      />
     </div>
   );
 }

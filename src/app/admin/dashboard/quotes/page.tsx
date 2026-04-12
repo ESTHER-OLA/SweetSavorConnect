@@ -17,15 +17,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import {
-  Plus,
-  Edit,
-  Trash2,
-  Quote,
-  Calendar,
-  ImageIcon,
-} from "lucide-react";
+import { Plus, Edit, Trash2, Quote, Calendar, ImageIcon } from "lucide-react";
 import Image from "next/image";
+import DeleteConfirmModal from "@/components/deleteConfirmation";
 
 interface QuoteData {
   _id: string;
@@ -46,6 +40,8 @@ export default function AdminQuotes() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingQuote, setEditingQuote] = useState<QuoteData | null>(null);
   const router = useRouter();
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const [formData, setFormData] = useState({
     text: "",
@@ -106,7 +102,7 @@ export default function AdminQuotes() {
 
       if (response.ok) {
         toast.success(
-          `Success Quote ${editingQuote ? "updated" : "created"} successfully`
+          `Success Quote ${editingQuote ? "updated" : "created"} successfully`,
         );
         setIsDialogOpen(false);
         resetForm();
@@ -126,13 +122,13 @@ export default function AdminQuotes() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this quote?")) return;
+  const handleDelete = async () => {
+    if (!deleteId) return;
 
     const token = localStorage.getItem("adminToken");
-
+    setIsDeleting(true);
     try {
-      const response = await fetch(`${DELETE_QUOTES}/${id}`, {
+      const response = await fetch(`${DELETE_QUOTES}/${deleteId}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -152,6 +148,8 @@ export default function AdminQuotes() {
         toast.error("Network error. Please try again.");
       }
     } finally {
+      setIsDeleting(false);
+      setDeleteId(null);
       setLoading(false);
     }
   };
@@ -371,7 +369,7 @@ export default function AdminQuotes() {
                       <Button
                         size="sm"
                         variant="destructive"
-                        onClick={() => handleDelete(quote._id)}
+                        onClick={() => setDeleteId(quote._id)}
                         className="flex-1"
                       >
                         <Trash2 className="h-4 w-4 mr-1" />
@@ -400,6 +398,14 @@ export default function AdminQuotes() {
           )}
         </div>
       </main>
+      <DeleteConfirmModal
+        open={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        onConfirm={handleDelete}
+        loading={isDeleting}
+        title="Delete Quote"
+        description="Are you sure you want to delete this Quote? This action cannot be undone."
+      />
     </div>
   );
 }
