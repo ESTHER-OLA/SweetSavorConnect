@@ -135,7 +135,7 @@ export default function Values() {
                 Living Our Values Daily
               </h3>
               <p className="text-gray-700 leading-relaxed">
-                These values aren&apos;t just words on a page—they&apos;re the foundation
+                These values aren&apos;t just words on a page they&apos;re the foundation
                 of everything we do. From our leadership decisions to our
                 community interactions, these principles guide our path forward.
               </p>

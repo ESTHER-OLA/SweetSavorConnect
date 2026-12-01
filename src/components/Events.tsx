@@ -29,58 +29,25 @@ export default function Events() {
 
   const fetchEvents = async () => {
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_UPCOMMING_EVENTS_ENDPOINT}`)
-      if (response.ok) {
-        const data = await response.json()
-        setEvents(data.slice(0, 3)) // Show only first 3 events
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_UPCOMMING_EVENTS_ENDPOINT}`
+      )
+  
+      if (!response.ok) {
+        throw new Error("Failed to fetch upcoming events")
       }
+  
+      const data = await response.json()
+  
+      setEvents(Array.isArray(data) ? data.slice(0, 3) : [])
     } catch (error) {
       console.error("Error fetching events:", error)
+      setEvents([])
     } finally {
       setLoading(false)
     }
   }
-
-  // Default events for demo
-  const defaultEvents = [
-    {
-      _id: "1",
-      title: "Annual Youth Summit 2024",
-      description:
-        "Join us for our biggest event of the year! A transformative gathering of young leaders from across Nigeria.",
-      date: "2024-12-15T10:00:00Z",
-      location: "Lagos Convention Centre, Lagos",
-      category: "Summit",
-      maxAttendees: 500,
-      currentAttendees: 342,
-      image: null,
-    },
-    {
-      _id: "2",
-      title: "Leadership Bootcamp",
-      description: "Intensive 3-day leadership training program designed to unlock your leadership potential.",
-      date: "2024-11-20T09:00:00Z",
-      location: "Abuja Training Center",
-      category: "Training",
-      maxAttendees: 100,
-      currentAttendees: 67,
-      image: null,
-    },
-    {
-      _id: "3",
-      title: "Rural Community Outreach",
-      description: "Join our team as we bring hope and practical support to rural communities in need.",
-      date: "2024-11-30T08:00:00Z",
-      location: "Ogun State Rural Communities",
-      category: "Outreach",
-      maxAttendees: 50,
-      currentAttendees: 23,
-      image: null,
-    },
-  ]
-
-  const displayEvents = events.length > 0 ? events : defaultEvents
-
+  
   const getCategoryColor = (category: string) => {
     switch (category.toLowerCase()) {
       case "summit":
@@ -125,31 +92,67 @@ export default function Events() {
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3].map((i) => (
-                <Card key={i} className="animate-pulse border-2 border-gray-100">
-                  <div className="h-48 bg-gray-200 rounded-t-lg"></div>
-                  <CardHeader>
-                    <div className="h-6 bg-gray-200 rounded w-3/4"></div>
-                    <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-2">
-                      <div className="h-4 bg-gray-200 rounded"></div>
-                      <div className="h-4 bg-gray-200 rounded w-2/3"></div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          ) : (
-            <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                {/* {displayEvents.map((event, index) => { */}
-                     {displayEvents.map((event) => {
-                  const availability = getAvailabilityStatus(event.currentAttendees, event.maxAttendees)
-                  const categoryColor = getCategoryColor(event.category)
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {[1, 2, 3].map((i) => (
+      <Card key={i} className="animate-pulse border-2 border-gray-100">
+        <div className="h-48 bg-gray-200 rounded-t-lg"></div>
+        <CardHeader>
+          <div className="h-6 bg-gray-200 rounded w-3/4"></div>
+          <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-2">
+            <div className="h-4 bg-gray-200 rounded"></div>
+            <div className="h-4 bg-gray-200 rounded w-2/3"></div>
+          </div>
+        </CardContent>
+      </Card>
+    ))}
+  </div>
+) : events.length === 0 ? (
 
+  // No upcoming events
+  <div className="text-center py-16 px-6 bg-gradient-to-br from-ssc-orange/5 to-ssc-purple/5 rounded-3xl border-2 border-ssc-orange/10">
+    <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-ssc-orange/10 flex items-center justify-center">
+      <Calendar className="h-10 w-10 ssc-orange" />
+    </div>
+
+    <h3 className="text-2xl md:text-3xl font-bold ssc-purple mb-4">
+      No Upcoming Events Just Yet!
+    </h3>
+
+    <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed mb-6">
+      We are preparing exciting opportunities for you to connect,
+      grow, and make a difference. Keep an eye on this space for
+      announcements about our upcoming events. Something exciting
+      is coming!
+    </p>
+
+    <div className="inline-flex items-center gap-2 text-ssc-orange font-semibold">
+      <Sparkles className="h-5 w-5" />
+      Stay Connected with Sweet Savour Connect
+    </div>
+
+    <div className="mt-8">
+      <Link href="/contact">
+        <Button className="bg-ssc-orange hover:bg-ssc-orange/90">
+          Stay in Touch
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </Button>
+      </Link>
+    </div>
+  </div>
+
+) : (
+
+  <>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+      {events.map((event) => {
+        const availability = getAvailabilityStatus(
+          event.currentAttendees,
+          event.maxAttendees
+        )
+        const categoryColor = getCategoryColor(event.category)
                   return (
                     <Card
                       key={event._id}
@@ -271,34 +274,39 @@ export default function Events() {
               </div>
 
               {/* Bottom CTA */}
-              <div className="text-center">
-                <div className="bg-gradient-to-r from-ssc-orange/10 to-ssc-purple/10 rounded-3xl p-8 md:p-12 border-2 border-ssc-orange/20">
-                  <h3 className="text-3xl font-bold ssc-purple mb-4">Don&apos;t Miss Out!</h3>
-                  <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-                    These events fill up quickly. Secure your spot today and be part of a community that&apos;s making a
-                    difference.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Link href="/events">
-                      <Button size="lg" className="bg-ssc-orange hover:bg-ssc-orange/90 w-full sm:w-auto">
-                        View All Events
-                        <ArrowRight className="ml-2 h-5 w-5" />
-                      </Button>
-                    </Link>
-                    <Link href="/contact">
-                      <Button
-                        variant="outline"
-                        size="lg"
-                        className="border-ssc-purple text-ssc-purple hover:bg-ssc-purple/10 w-full sm:w-auto"
-                      >
-                        Contact Us
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </>
-          )}
+    <div className="text-center">
+      <div className="bg-gradient-to-r from-ssc-orange/10 to-ssc-purple/10 rounded-3xl p-8 md:p-12 border-2 border-ssc-orange/20">
+        <h3 className="text-3xl font-bold ssc-purple mb-4">
+          Don&apos;t Miss Out!
+        </h3>
+
+        <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+          Be part of a community that&apos;s making a difference.
+          Explore our upcoming events and secure your spot.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link href="/events">
+            <Button size="lg" className="bg-ssc-orange hover:bg-ssc-orange/90 w-full sm:w-auto">
+              View All Events
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </Link>
+
+          <Link href="/contact">
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-ssc-purple text-ssc-purple hover:bg-ssc-purple/10 w-full sm:w-auto"
+            >
+              Contact Us
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  </>
+)}
         </div>
       </div>
     </section>

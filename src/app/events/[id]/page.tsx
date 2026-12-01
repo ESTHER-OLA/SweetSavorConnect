@@ -27,8 +27,6 @@ interface Event {
   currentAttendees: number;
 }
 
-const GET_EVENTS = process.env.NEXT_PUBLIC_GET_EVENTS_ENDPOINT;
-
 export default function EventRegistration() {
   const params = useParams();
   const router = useRouter();

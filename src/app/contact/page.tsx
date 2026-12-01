@@ -172,11 +172,11 @@ if (data.data?.databaseSaved) {
                     Email Us
                   </h3>
                   <p className="text-gray-600 text-sm mb-2">
-                    info@sweetsavourconnect.org
+                    sweetsavourconnect@gmail.com
                   </p>
-                  <p className="text-gray-600 text-sm">
+                  {/* <p className="text-gray-600 text-sm">
                     contact@sweetsavourconnect.org
-                  </p>
+                  </p> */}
                 </CardContent>
               </Card>
 
@@ -189,9 +189,9 @@ if (data.data?.databaseSaved) {
                     Call Us
                   </h3>
                   <p className="text-gray-600 text-sm mb-2">
-                    +234 123 456 7890
+                    +234 816 749 9350
                   </p>
-                  <p className="text-gray-600 text-sm">+234 098 765 4321</p>
+                  <p className="text-gray-600 text-sm">+234 703 426 2284</p>
                 </CardContent>
               </Card>
 
@@ -203,9 +203,9 @@ if (data.data?.databaseSaved) {
                   <h3 className="text-lg font-semibold ssc-purple mb-2">
                     Visit Us
                   </h3>
-                  <p className="text-gray-600 text-sm mb-2">
+                  {/* <p className="text-gray-600 text-sm mb-2">
                     123 Community Street
-                  </p>
+                  </p> */}
                   <p className="text-gray-600 text-sm">Lagos, Nigeria</p>
                 </CardContent>
               </Card>

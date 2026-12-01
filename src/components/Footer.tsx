@@ -126,10 +126,10 @@ export default function Footer() {
                 <li className="flex items-center text-gray-300">
                   <Mail className="h-4 w-4 mr-3 text-yellow-300" />
                   <div>
-                    <div>info@sweetsavourconnect.org</div>
-                    <div className="text-sm">
+                    <div>sweetsavourconnect@gmail.com</div>
+                    {/* <div className="text-sm">
                       contact@sweetsavourconnect.org
-                    </div>
+                    </div> */}
                   </div>
                 </li>
                 <li className="flex items-center text-gray-300">

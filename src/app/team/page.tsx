@@ -48,83 +48,6 @@ export default function TeamPage() {
     (officer) => officer.type === activeTab
   );
 
-  // Default officers if none exist
-  const defaultBOTs = [
-    {
-      _id: "1",
-      name: "Dr. Emmanuel Adebayo",
-      position: "Chairman, Board of Trustees",
-      bio: "Experienced leader with 20+ years in youth development and community transformation",
-      type: "bot" as const,
-      image: undefined,
-    },
-    {
-      _id: "2",
-      name: "Prof. Sarah Okafor",
-      position: "Vice Chairman, BOT",
-      bio: "Academic and researcher in community development with extensive experience in NGO management",
-      type: "bot" as const,
-      image: undefined,
-    },
-    {
-      _id: "3",
-      name: "Rev. Michael Johnson",
-      position: "BOT Member",
-      bio: "Pastor and youth mentor with extensive experience in spiritual guidance and leadership development",
-      type: "bot" as const,
-      image: undefined,
-    },
-    {
-      _id: "4",
-      name: "Mrs. Grace Adeleke",
-      position: "BOT Member",
-      bio: "Social worker and community advocate with a passion for rural development and women empowerment",
-      type: "bot" as const,
-      image: undefined,
-    },
-  ];
-
-  const defaultPrincipalOfficers = [
-    {
-      _id: "5",
-      name: "David Ogundimu",
-      position: "Executive Director",
-      bio: "Passionate about youth empowerment and community development with a vision for transforming lives",
-      type: "principal" as const,
-      image: undefined,
-    },
-    {
-      _id: "6",
-      name: "Blessing Adeyemi",
-      position: "Program Director",
-      bio: "Expert in program management and implementation with focus on youth development initiatives",
-      type: "principal" as const,
-    },
-    {
-      _id: "7",
-      name: "Samuel Okoye",
-      position: "Finance Director",
-      bio: "Financial expert ensuring transparency and accountability in all organizational operations",
-      type: "principal" as const,
-      image: undefined,
-    },
-    {
-      _id: "8",
-      name: "Mercy Akinola",
-      position: "Communications Director",
-      bio: "Skilled in public relations and community outreach with expertise in digital communications",
-      type: "principal" as const,
-      image: undefined,
-    },
-  ];
-
-  const displayOfficers =
-    filteredOfficers.length > 0
-      ? filteredOfficers
-      : activeTab === "bot"
-      ? defaultBOTs
-      : defaultPrincipalOfficers;
-
   return (
     <div className="min-h-screen">
       <Header />
@@ -143,7 +66,7 @@ export default function TeamPage() {
         </div>
       </section>
 
-      {/* Team Navigation */}
+      {/* Team Navigation  here*/}
       <section className="py-12 bg-white border-b">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
@@ -195,93 +118,91 @@ export default function TeamPage() {
             </div>
 
             {loading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {[1, 2, 3, 4].map((i) => (
-                  <Card key={i} className="animate-pulse">
-                    <CardContent className="p-6 text-center">
-                      <div className="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-4"></div>
-                      <div className="h-4 bg-gray-200 rounded w-3/4 mx-auto mb-2"></div>
-                      <div className="h-4 bg-gray-200 rounded w-1/2 mx-auto"></div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    {[1, 2, 3, 4].map((i) => (
+      <Card key={i} className="animate-pulse">
+        <CardContent className="p-6 text-center">
+          <div className="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-4"></div>
+          <div className="h-4 bg-gray-200 rounded w-3/4 mx-auto mb-2"></div>
+          <div className="h-4 bg-gray-200 rounded w-1/2 mx-auto"></div>
+        </CardContent>
+      </Card>
+    ))}
+  </div>
+) : filteredOfficers.length === 0 ? (
+
+  // Empty state
+  <div className="text-center py-12">
+    <Users className="h-14 w-14 mx-auto mb-4 text-gray-400" />
+
+    <h3 className="text-xl font-semibold ssc-purple mb-2">
+      No {activeTab === "bot" ? "Board of Trustees" : "Principal Officers"} Listed Yet
+    </h3>
+
+    <p className="text-gray-600">
+      Team information will be available here soon. Please check back later!
+    </p>
+  </div>
+
+) : (
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    {filteredOfficers.map((officer) => (
+      <Card
+        key={officer._id}
+        className={`text-center hover:shadow-xl transition-all duration-300 border-2 ${
+          activeTab === "bot"
+            ? "border-ssc-orange/20 hover:border-ssc-orange/40"
+            : "border-ssc-purple/20 hover:border-ssc-purple/40"
+        } bg-white/80 backdrop-blur-sm`}
+      >
+        <CardContent className="p-6">
+          <div className="mb-6">
+            {officer.image ? (
+              <Image
+                src={`${GET_OFFICERS}${officer.image}`}
+                alt={officer.name}
+                width={120}
+                height={120}
+                className="rounded-full mx-auto object-cover border-4 border-white shadow-lg"
+              />
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {displayOfficers.map((officer) => (
-                  <Card
-                    key={officer._id}
-                    className={`text-center hover:shadow-xl transition-all duration-300 border-2 ${
-                      activeTab === "bot"
-                        ? "border-ssc-orange/20 hover:border-ssc-orange/40"
-                        : "border-ssc-purple/20 hover:border-ssc-purple/40"
-                    } bg-white/80 backdrop-blur-sm`}
-                  >
-                    <CardContent className="p-6">
-                      <div className="mb-6">
-                        {officer.image ? (
-                          <Image
-                            src={`${GET_OFFICERS}${officer.image}`}
-                            alt={officer.name}
-                            width={120}
-                            height={120}
-                            className="rounded-full mx-auto object-cover border-4 border-white shadow-lg"
-                          />
-                        ) : (
-                          <div
-                            className={`w-24 h-24 rounded-full flex items-center justify-center mx-auto border-4 border-white shadow-lg ${
-                              activeTab === "bot"
-                                ? "bg-ssc-orange"
-                                : "bg-ssc-purple"
-                            }`}
-                          >
-                            <span className="text-2xl font-bold text-white">
-                              {officer.name
-                                .split(" ")
-                                .map((n) => n[0])
-                                .join("")}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-
-                      <h3 className="text-xl font-bold ssc-purple mb-2">
-                        {officer.name}
-                      </h3>
-                      <p
-                        className={`font-semibold mb-4 ${
-                          activeTab === "bot" ? "ssc-orange" : "ssc-purple"
-                        }`}
-                      >
-                        {officer.position}
-                      </p>
-
-                      {officer.bio && (
-                        <p className="text-gray-600 text-sm leading-relaxed">
-                          {officer.bio}
-                        </p>
-                      )}
-                    </CardContent>
-                  </Card>
-                ))}
+              <div
+                className={`w-24 h-24 rounded-full flex items-center justify-center mx-auto border-4 border-white shadow-lg ${
+                  activeTab === "bot" ? "bg-ssc-orange" : "bg-ssc-purple"
+                }`}
+              >
+                <span className="text-2xl font-bold text-white">
+                  {officer.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")}
+                </span>
               </div>
             )}
+          </div>
 
-            {!loading && displayOfficers.length === 0 && (
-              <div className="text-center py-12">
-                <Users className="h-16 w-16 mx-auto mb-4 text-gray-400" />
-                <p className="text-gray-600 mb-4">
-                  No{" "}
-                  {activeTab === "bot"
-                    ? "Board of Trustees"
-                    : "Principal Officers"}{" "}
-                  information available.
-                </p>
-                <p className="text-sm text-gray-500">
-                  Check back soon for team updates!
-                </p>
-              </div>
-            )}
+          <h3 className="text-xl font-bold ssc-purple mb-2">
+            {officer.name}
+          </h3>
+
+          <p
+            className={`font-semibold mb-4 ${
+              activeTab === "bot" ? "ssc-orange" : "ssc-purple"
+            }`}
+          >
+            {officer.position}
+          </p>
+
+          {officer.bio && (
+            <p className="text-gray-600 text-sm leading-relaxed">
+              {officer.bio}
+            </p>
+          )}
+        </CardContent>
+      </Card>
+    ))}
+  </div>
+)}
           </div>
         </div>
       </section>
