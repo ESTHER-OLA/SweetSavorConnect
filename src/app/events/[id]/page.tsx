@@ -70,7 +70,7 @@ export default function EventRegistration() {
 
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_POST_REGISTERED_ENDPOINT}/${params.id}`,
+        `${process.env.NEXT_PUBLIC_POST_REGISTERED_ENDPOINT}/${params.id}/register`,
         {
           method: "POST",
           headers: {
@@ -97,7 +97,7 @@ export default function EventRegistration() {
         toast.error("Network error. Please try again.");
       }
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
 
@@ -184,7 +184,7 @@ export default function EventRegistration() {
                     {event.image && (
                       <div className="relative h-64 w-full mb-6">
                         <Image
-                          src={`${GET_EVENTS}/${event.image}`}
+                          src={event.image}
                           alt={event.title}
                           fill
                           className="object-cover rounded-lg"

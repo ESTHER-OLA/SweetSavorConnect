@@ -25,7 +25,7 @@ const cardinals = [
     ],
     color: "from-blue-500 to-blue-600",
     bgGradient: "from-blue-50 to-blue-100",
-    nextEvent: "December 2024",
+    nextEvent: "Yearly Gathering",
   },
   {
     title: "Marital Therapy Program",

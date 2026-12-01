@@ -33,15 +33,79 @@ export default function ContactPage() {
   });
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
+  const CONTACT_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
 
-    // Simulate form submission
-    setTimeout(() => {
-      toast.success(
-        "Message Sent! Thank you for contacting us. We'll get back to you soon."
-      );
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
+    e.preventDefault();
+  
+    if (!CONTACT_ENDPOINT) {
+      toast.error("Contact form is not configured.");
+      return;
+    }
+  
+    const formElement = e.currentTarget;
+  
+    const faxNumber = (
+      formElement.elements.namedItem("faxNumber") as HTMLInputElement
+    )?.value || "";
+  
+    const payload = {
+      ...formData,
+      faxNumber,
+    };
+  
+    console.log("Contact submission payload:", payload);
+  
+    setLoading(true);
+  
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+  
+      const responseText = await response.text();
+
+let data;
+
+try {
+  data = responseText ? JSON.parse(responseText) : {};
+} catch {
+  console.error("Backend returned a non-JSON response:", {
+    status: response.status,
+    responseText,
+  });
+
+  throw new Error(
+    "We couldn't confirm your submission. Please try again later."
+  );
+}
+
+console.log("Contact API response:", {
+  status: response.status,
+  data,
+});
+
+if (!response.ok || !data.success) {
+  throw new Error(
+    data.message || "Unable to send your message."
+  );
+}
+
+// Show success if MongoDB received the message.
+if (data.data?.databaseSaved) {
+  toast.success(
+    "Message received! Your enquiry has been saved successfully. Thank you for contacting SSC."
+  );
+} else {
+  toast.success(data.message);
+};
+  
       setFormData({
         name: "",
         email: "",
@@ -49,18 +113,32 @@ export default function ContactPage() {
         subject: "",
         message: "",
       });
+  
+      formElement.reset();
+  
+    } catch (error) {
+      console.error("Contact form error:", error);
+  
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
       setLoading(false);
-    }, 1000);
+    }
   };
 
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+ const handleInputChange = (
+  e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+) => {
+  const { name, value } = e.target;
+
+  setFormData((previous) => ({
+    ...previous,
+    [name]: value,
+  }));
+};
 
   return (
     <div className="min-h-screen">
@@ -173,6 +251,15 @@ export default function ContactPage() {
               </CardHeader>
               <CardContent className="p-8">
                 <form onSubmit={handleSubmit} className="space-y-6">
+                <input
+  type="text"
+  name="faxNumber"
+  defaultValue=""
+  tabIndex={-1}
+  autoComplete="new-password"
+  aria-hidden="true"
+  className="absolute -left-[9999px] h-0 w-0"
+/>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <Label

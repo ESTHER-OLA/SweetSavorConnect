@@ -231,7 +231,7 @@ export default function EventsPage() {
                           {event.image ? (
                             <div className="relative h-48 w-full">
                               <Image
-                                src={`${GET_PASTEVENTS}${event.image}`}
+                                src={event.image}
                                 alt={event.title}
                                 fill
                                 className="object-cover rounded-t-lg"
@@ -358,7 +358,7 @@ export default function EventsPage() {
                         {event.images && event.images.length > 0 && (
                           <div className="relative h-64 w-full">
                             <Image
-                              src={`${GET_PASTEVENTS}${event.images[0]}`}
+                              src={event.images[0]}
                               alt={event.title}
                               fill
                               className="object-cover rounded-t-lg"

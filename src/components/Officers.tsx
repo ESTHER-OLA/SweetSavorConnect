@@ -88,7 +88,7 @@ export default function Officers() {
                     <div className="mb-4">
                       {officer.image ? (
                         <Image
-                          src={`${process.env.NEXT_PUBLIC_GET_OFFICERS_ENDPOINT}${officer.image}`}
+                          src={officer.image}
                           alt={officer.name}
                           width={120}
                           height={120}

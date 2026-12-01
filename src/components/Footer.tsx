@@ -135,14 +135,13 @@ export default function Footer() {
                 <li className="flex items-center text-gray-300">
                   <Phone className="h-4 w-4 mr-3 text-yellow-300" />
                   <div>
-                    <div>+234 123 456 7890</div>
-                    <div className="text-sm">+234 098 765 4321</div>
+                    <div>+234 816 749 9350</div>
+                    <div className="text-sm">+234 703 426 2284</div>
                   </div>
                 </li>
                 <li className="flex items-start text-gray-300">
                   <MapPin className="h-4 w-4 mr-3 mt-1 text-yellow-300" />
                   <div>
-                    <div>123 Community Street</div>
                     <div className="text-sm">Lagos, Nigeria</div>
                   </div>
                 </li>

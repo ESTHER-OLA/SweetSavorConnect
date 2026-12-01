@@ -161,7 +161,7 @@ export default function Events() {
                       >
                         {event.image ? (
                           <Image
-                            src={`${process.env.NEXT_PUBLIC_UPCOMMING_EVENTS_ENDPOINT}${event.image}`}
+                            src={event.image}
                             alt={event.title}
                             fill
                             className="object-cover"

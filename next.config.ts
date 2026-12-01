@@ -12,7 +12,19 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "sscwebapp-backend.onrender.com",
       },
+      {
+        protocol: "https",
+        hostname: "img.youtube.com",
+      },
     ],
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/api/backend/:path*",
+        destination: `${process.env.BACKEND_URL}/:path*`,
+      },
+    ];
   },
 };
 
