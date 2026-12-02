@@ -230,7 +230,7 @@ export default function LegalPageShell({
             </p>
 
             <a
-              href="mailto:REPLACE_WITH_SSC_CONTACT_EMAIL"
+              href="mailto:sweetsavourconnect@gmail.com"
               className="mt-6 inline-flex items-center gap-3 rounded-full bg-[#F2C078] px-6 py-3 text-sm font-bold text-[#281326] transition hover:bg-white"
             >
               Talk to our team
