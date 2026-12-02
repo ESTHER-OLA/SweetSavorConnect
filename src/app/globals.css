@@ -176,3 +176,40 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #475569; /* slate-600 */
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+.legal-content p {
+  margin: 0;
+}
+
+.legal-content ul,
+.legal-content ol {
+  padding-left: 1.35rem;
+}
+
+.legal-content ul {
+  list-style-type: disc;
+}
+
+.legal-content ol {
+  list-style-type: decimal;
+}
+
+.legal-content li {
+  padding-left: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.legal-content strong {
+  color: #493440;
+  font-weight: 650;
+}
+
+.legal-content a {
+  color: #A66B45;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
