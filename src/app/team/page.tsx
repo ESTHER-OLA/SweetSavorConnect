@@ -66,7 +66,7 @@ export default function TeamPage() {
         </div>
       </section>
 
-      {/* Team Navigation  here*/}
+      {/* Team Navigation  here section*/}
       <section className="py-12 bg-white border-b">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
